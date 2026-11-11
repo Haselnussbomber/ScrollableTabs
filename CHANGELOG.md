@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.1] (2026-11-11)
+
+- **Fixed:** A crash due to changes to the Master's Bestiary in Patch 7.58.
+
 ## [1.3.0] (2026-09-15)
 
 - **Added:** Support for the Client List window (via /timers).
@@ -17,7 +21,8 @@
 
 First release. 🥳
 
-[unreleased]: https://github.com/Haselnussbomber/ScrollableTabs/compare/v1.3.0...main
+[unreleased]: https://github.com/Haselnussbomber/ScrollableTabs/compare/v1.3.1...main
+[1.3.1]: https://github.com/Haselnussbomber/ScrollableTabs/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Haselnussbomber/ScrollableTabs/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Haselnussbomber/ScrollableTabs/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Haselnussbomber/ScrollableTabs/compare/v1.0.0...v1.1.0
