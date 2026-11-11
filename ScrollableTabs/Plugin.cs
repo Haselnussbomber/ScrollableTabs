@@ -3,7 +3,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
-using Dalamud.Utility.Signatures;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
@@ -18,8 +17,7 @@ public unsafe class Plugin(
     IFramework framework,
     IGameConfig gameConfig,
     ISigScanner sigScanner,
-    ICommandManager commandManager,
-    IGameInteropProvider gameInteropProvider) : IAsyncDalamudPlugin
+    ICommandManager commandManager) : IAsyncDalamudPlugin
 {
     public const int NumArmouryBoardTabs = 12;
     public const int NumInventoryTabs = 5;
@@ -36,13 +34,8 @@ public unsafe class Plugin(
     private ConfigWindow? _configWindow;
     private QuickPanelPlaySoundEffectPatch? _patch;
 
-    [Signature("40 56 48 83 EC ?? 48 8B F1 45 84 C0 75 ?? 3B 91 ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 8B 81")]
-    public CustomAddonSatisfactionList.SetTabDelegate? _addonSatisfactionListSetTab { get; set; }
-
     public Task LoadAsync(CancellationToken cancellationToken)
     {
-        gameInteropProvider.InitializeFromAttributes(this);
-
         _configWindow = new(pluginInterface, commandManager, _config, _localization);
         _windowSystem.AddWindow(_configWindow);
         _patch = new(sigScanner, _config);
@@ -203,7 +196,7 @@ public unsafe class Plugin(
                 UpdateMiragePrismPrismBox(unitBase.Cast<AddonMiragePrismPrismBox>(), wheelState);
                 break;
             case "SatisfactionList":
-                UpdateSatisfactionList(unitBase.Cast<CustomAddonSatisfactionList>(), wheelState);
+                UpdateSatisfactionList(unitBase.Cast<AddonSatisfactionList>(), wheelState);
                 break;
 
             case "AdventureNoteBook":
@@ -225,7 +218,7 @@ public unsafe class Plugin(
                 UpdateTabController(unitBase, &unitBase.Cast<AddonOrnamentNoteBook>()->TabController, _config.HandleOrnamentNoteBook, wheelState);
                 break;
             case "XBMMonsterNotebook":
-                UpdateTabController(unitBase, &unitBase.Cast<CustomAddonXBMMonsterNotebook>()->TabController, _config.HandleXBMMonsterNotebook, wheelState);
+                UpdateTabController(unitBase, &unitBase.Cast<AddonXBMMonsterNotebook>()->TabController, _config.HandleXBMMonsterNotebook, wheelState);
                 break;
         }
     }
@@ -656,7 +649,7 @@ public unsafe class Plugin(
         agent->UpdateItems(false, false);
     }
 
-    private void UpdateSatisfactionList(CustomAddonSatisfactionList* addon, int wheelState)
+    private void UpdateSatisfactionList(AddonSatisfactionList* addon, int wheelState)
     {
         if (!_config.HandleSatisfactionList)
             return;
@@ -666,7 +659,7 @@ public unsafe class Plugin(
         if (addon->TabIndex == tabIndex)
             return;
 
-        _addonSatisfactionListSetTab?.Invoke(addon, tabIndex);
+        addon->SetTab(tabIndex);
 
         addon->Tabs[tabIndex].Value->SetActive();
     }
