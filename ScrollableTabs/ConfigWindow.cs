@@ -83,12 +83,12 @@ public class ConfigWindow : Window, IDisposable
 
                 DrawBool("HandleAetherCurrent", ref _config.HandleAetherCurrent);
                 DrawBool("HandleArmouryBoard", ref _config.HandleArmouryBoard);
+                DrawBool("HandleBait", ref _config.HandleBait);
                 DrawBool("HandleAOZNotebook", ref _config.HandleAOZNotebook);
                 DrawBool("HandleCharacter", ref _config.HandleCharacter);
                 DrawBool("HandleCharacterClass", ref _config.HandleCharacterClass);
                 DrawBool("HandleCharacterRepute", ref _config.HandleCharacterRepute);
                 DrawBool("HandleInventoryBuddy", ref _config.HandleInventoryBuddy);
-                DrawBool("HandleBait", ref _config.HandleBait);
                 DrawBool("HandleBuddy", ref _config.HandleBuddy);
                 DrawBool("HandleSatisfactionList", ref _config.HandleSatisfactionList);
                 DrawBool("HandleCurrency", ref _config.HandleCurrency);
