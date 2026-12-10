@@ -90,6 +90,7 @@ public partial class PluginConfig
     public bool HandleCharacterClass = true;
     public bool HandleCharacterRepute = true;
     public bool HandleInventoryBuddy = true;
+    public bool HandleBait = true;
     public bool HandleBuddy = true;
     public bool HandleSatisfactionList = true;
     public bool HandleCurrency = true;

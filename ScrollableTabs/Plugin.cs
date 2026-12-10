@@ -183,9 +183,6 @@ public unsafe class Plugin(
             case "FateProgress":
                 UpdateFateProgress(unitBase.Cast<AddonFateProgress>(), wheelState);
                 break;
-            case "GlassSelect":
-                UpdateGlassSelect(unitBase.Cast<AddonGlassSelect>(), wheelState);
-                break;
             case "MJIMinionNoteBook":
                 UpdateMJIMinionNoteBook(unitBase.Cast<AddonMJIMinionNoteBook>(), wheelState);
                 break;
@@ -200,25 +197,31 @@ public unsafe class Plugin(
                 break;
 
             case "AdventureNoteBook":
-                UpdateTabController(unitBase, &unitBase.Cast<AddonAdventureNoteBook>()->TabController, _config.HandleAdventureNoteBook, wheelState);
+                UpdateTabController(&unitBase.Cast<AddonAdventureNoteBook>()->TabController, _config.HandleAdventureNoteBook, wheelState);
+                break;
+            case "Bait":
+                UpdateTabController(&unitBase.Cast<CustomAddonBait>()->TabController, _config.HandleBait, wheelState);
                 break;
             case "FishGuide2":
-                UpdateTabController(unitBase, &unitBase.Cast<AddonFishGuide2>()->TabController, _config.HandleFishGuide && !AgentFishGuide.Instance()->IsSearchTab, wheelState);
+                UpdateTabController(&unitBase.Cast<AddonFishGuide2>()->TabController, _config.HandleFishGuide && !AgentFishGuide.Instance()->IsSearchTab, wheelState);
+                break;
+            case "GlassSelect":
+                UpdateTabController(&unitBase.Cast<AddonGlassSelect>()->TabController, _config.HandleGlassSelect, wheelState);
                 break;
             case "GSInfoCardList":
-                UpdateTabController(unitBase, &unitBase.Cast<AddonGSInfoCardList>()->TabController, _config.HandleGoldSaucerCardList, wheelState);
+                UpdateTabController(&unitBase.Cast<AddonGSInfoCardList>()->TabController, _config.HandleGoldSaucerCardList, wheelState);
                 break;
             case "GSInfoEditDeck":
-                UpdateTabController(unitBase, &unitBase.Cast<AddonGSInfoEditDeck>()->TabController, _config.HandleGoldSaucerCardDeckEdit, wheelState);
+                UpdateTabController(&unitBase.Cast<AddonGSInfoEditDeck>()->TabController, _config.HandleGoldSaucerCardDeckEdit, wheelState);
                 break;
             case "LovmPaletteEdit":
-                UpdateTabController(unitBase, &unitBase.Cast<AddonLovmPaletteEdit>()->TabController, _config.HandleLovmPaletteEdit, wheelState);
+                UpdateTabController(&unitBase.Cast<AddonLovmPaletteEdit>()->TabController, _config.HandleLovmPaletteEdit, wheelState);
                 break;
             case "OrnamentNoteBook":
-                UpdateTabController(unitBase, &unitBase.Cast<AddonOrnamentNoteBook>()->TabController, _config.HandleOrnamentNoteBook, wheelState);
+                UpdateTabController(&unitBase.Cast<AddonOrnamentNoteBook>()->TabController, _config.HandleOrnamentNoteBook, wheelState);
                 break;
             case "XBMMonsterNotebook":
-                UpdateTabController(unitBase, &unitBase.Cast<AddonXBMMonsterNotebook>()->TabController, _config.HandleXBMMonsterNotebook, wheelState);
+                UpdateTabController(&unitBase.Cast<AddonXBMMonsterNotebook>()->TabController, _config.HandleXBMMonsterNotebook, wheelState);
                 break;
         }
     }
@@ -482,7 +485,7 @@ public unsafe class Plugin(
             }
             else
             {
-                UpdateTabController((AtkUnitBase*)addon, &addon->TabController, true, wheelState);
+                UpdateTabController(&addon->TabController, true, wheelState);
             }
         }
         else if (addon->CurrentView == AddonMinionMountBase.ViewType.Favorites && wheelState > 0)
@@ -511,7 +514,7 @@ public unsafe class Plugin(
             }
             else
             {
-                UpdateTabController((AtkUnitBase*)addon, &addon->TabController, true, wheelState);
+                UpdateTabController(&addon->TabController, true, wheelState);
                 agent->HandleCommand(0x40B);
             }
         }
@@ -664,16 +667,6 @@ public unsafe class Plugin(
         addon->Tabs[tabIndex].Value->SetActive();
     }
 
-    public void UpdateGlassSelect(AddonGlassSelect* addon, int wheelState)
-    {
-        if (!_config.HandleGlassSelect)
-            return;
-
-        UpdateTabController((AtkUnitBase*)addon, &addon->TabController, true, wheelState);
-
-        addon->Tabs[addon->TabController.TabIndex].Value->SetActive();
-    }
-
     public void UpdateCharacter(int wheelState)
     {
         if (!_config.HandleCharacter)
@@ -744,7 +737,7 @@ public unsafe class Plugin(
         addon->ExpansionsDropDownList->SelectItem(tabIndex);
     }
 
-    private static void UpdateTabController(AtkUnitBase* addon, TabController* tabController, bool isEnabled, int wheelState)
+    private static void UpdateTabController(TabController* tabController, bool isEnabled, int wheelState)
     {
         if (!isEnabled)
             return;
@@ -754,8 +747,7 @@ public unsafe class Plugin(
         if (tabController->TabIndex == tabIndex)
             return;
 
-        tabController->TabIndex = tabIndex;
-        tabController->CallbackFunction(tabIndex, addon);
+        tabController->SetTabIndexAndCallBack(tabIndex);
     }
 
     private static int GetTabIndex(int currentTabIndex, int numTabs, int wheelState)

@@ -89,6 +89,10 @@ public class PluginLocalization(IDalamudPluginInterface pluginInterface)
             { "zh", "第二页标签页需要开通陆行鸟鞍囊2服务" },
             { "ja", "2つ目のタブはコンパニオンアプリのプレミアムサービスへの加入が必要です。" }
         },
+        ["Config.HandleBait.Label"] = new() {
+            { "en", "Enable in Bait & Tackle" },
+            { "de", "Aktiviere für Köder" }
+        },
         ["Config.HandleBuddy.Label"] = new() {
             { "en", "Enable in Companion" },
             { "de", "Aktiviere für Mitstreiter" },
